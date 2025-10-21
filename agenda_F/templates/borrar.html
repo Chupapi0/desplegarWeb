@@ -1,0 +1,27 @@
+$def with (respuesta={})
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Borrar</title>
+</head>
+<body>
+    <h1>Borrar Persona</h1>
+    $if respuesta["error"] is not None:
+        <h2>$respuesta["error"]</h2>
+
+    <form method="POST">
+        $ nombre = respuesta['persona'][1] if len(respuesta['persona']) > 1 else ''
+        $ email = respuesta['persona'][2] if len(respuesta['persona']) > 2 else ''
+            
+        <label>Nombre</label><br>
+        <input type="text" name="nombre" value=$nombre readonly><br><br>
+        <label>Email</label><br>
+        <input type="email" name="email" value=$email readonly><br>
+        <br><br>
+        <input type="submit" value="Borrar">
+        <a href="/">Cancelar</a>
+    </form>
+</body>
+</html>
+            
